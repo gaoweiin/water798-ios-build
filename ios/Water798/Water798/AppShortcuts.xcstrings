@@ -1,0 +1,36 @@
+{
+  "sourceLanguage" : "zh-Hans",
+  "strings" : {
+    "用${applicationName}打开${device}" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "用${applicationName}打开${device}",
+              "在${applicationName}中打开${device}",
+              "使用${applicationName}开始${device}接水"
+            ]
+          }
+        }
+      }
+    },
+    "用${applicationName}停止${device}" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringSet" : {
+            "state" : "translated",
+            "values" : [
+              "用${applicationName}停止${device}",
+              "在${applicationName}中停止${device}",
+              "使用${applicationName}关闭${device}"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.1"
+}

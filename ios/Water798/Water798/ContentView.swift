@@ -51,8 +51,8 @@ struct ContentView: View {
                 }
 
                 Section("使用方式") {
-                    Label("用 Water798 打开 3楼冷水", systemImage: "mic.fill")
-                    Label("用 Water798 停止 3楼冷水", systemImage: "stop.circle")
+                    Label("用喝水打开3楼冷水", systemImage: "mic.fill")
+                    Label("用喝水停止3楼冷水", systemImage: "stop.circle")
                     Text("“3楼冷水”会映射到服务器配置中的“教2-3温水”。所有设备通过同一套 App Intent 和服务器 API 控制。")
                         .font(.footnote)
                         .foregroundStyle(.secondary)
@@ -64,7 +64,7 @@ struct ContentView: View {
                         .font(.footnote)
                 }
             }
-            .navigationTitle("Water798")
+            .navigationTitle("喝水")
             .task { loadSavedConfig() }
         }
     }

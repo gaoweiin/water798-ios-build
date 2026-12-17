@@ -16,8 +16,8 @@
 
 Apple 当前 App Shortcuts 要求每条 phrase 包含 `\(.applicationName)` 占位符，并且一条 phrase 最多包含一个 Intent 参数。因此，本项目注册的口令是：
 
-- `用 Water798 打开 3楼冷水`
-- `用 Water798 停止 3楼冷水`
+- `用「喝水」打开3楼冷水`
+- `用「喝水」停止3楼冷水`
 
 Siri 会直接执行 Intent，不需要先打开 Water798，也不需要二次听写；但无法把完全不带应用名称的“打开3楼冷水”注册成原生 App Shortcut 的独立触发短语。这是 Apple App Shortcuts 的规则，不是后端限制。
 
@@ -48,10 +48,10 @@ SHORTCUT_MAX_DRINK_SECONDS=60
 ## iPhone 配置
 
 1. 在 Xcode 的 Signing & Capabilities 中选择自己的 Apple 开发团队；如 Bundle Identifier 冲突，修改为自己的唯一标识，然后把 App 安装到 iPhone。
-2. 首次打开 Water798，填写现有公网服务器的 HTTPS 根地址（例如 `https://example.com`）和 `SHORTCUT_API_TOKEN`。
+2. 首次打开「喝水」，填写现有公网服务器的 HTTPS 根地址（例如 `https://example.com`）和 `SHORTCUT_API_TOKEN`。
 3. 点击“保存配置并同步设备”。App 会验证 API、读取设备清单，并调用 `updateAppShortcutParameters()` 更新 Siri 的动态设备参数。
-4. 等待系统完成快捷指令索引；随后可以直接对 Siri 说：`嘿 Siri，用 Water798 打开 3楼冷水`。
-5. 停止时说：`嘿 Siri，用 Water798 停止 3楼冷水`。
+4. 等待系统完成快捷指令索引；随后可以直接对 Siri 说：`嘿 Siri，用「喝水」打开3楼冷水`。
+5. 停止时说：`嘿 Siri，用「喝水」停止3楼冷水`。
 6. 其他楼层的设备会从服务器列表自动同步，不需要在 iPhone 上逐台添加快捷指令。
 
 ## 安全注意

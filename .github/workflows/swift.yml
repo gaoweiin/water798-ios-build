@@ -1,26 +1,32 @@
-name: Water798
-aoptions:
-  bundleIdPrefix: com.water798
-  deploymentTarget:
-    iOS: "17.0"
-settings:
-  base:
-    SWIFT_VERSION: "5.0"
-    TARGETED_DEVICE_FAMILY: "1"
-targets:
-  Water798:
-    type: application
-    platform: iOS
-    sources:
-      - path: Water798
-    settings:
-      base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.water798.ios
-        PRODUCT_NAME: Water798
-        INFOPLIST_KEY_CFBundleDisplayName: Water798
-        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.utilities
-        GENERATE_INFOPLIST_FILE: YES
-        IPHONEOS_DEPLOYMENT_TARGET: "17.0"
-        SWIFT_VERSION: "5.0"
-        TARGETED_DEVICE_FAMILY: "1"
-        CODE_SIGN_STYLE: Automatic
+name: Build unsigned Water798 IPA
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    # GitHub's hosted macOS runner supplies Xcode; no Mac is needed locally.
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Show Xcode version
+        run: |
+          xcodebuild -version
+          xcodebuild -showsdks
+
+      - name: Build unsigned IPA
+        run: bash ./ios/Water798/build-unsigned-ipa.sh "$GITHUB_WORKSPACE/dist/Water798-unsigned.ipa"
+
+      - name: Upload IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Water798-unsigned-ipa
+          path: dist/Water798-unsigned.ipa
+          if-no-files-found: error
+          retention-days: 14

@@ -36,27 +36,25 @@ struct StopWaterIntent: AppIntent {
 
 struct Water798Shortcuts: AppShortcutsProvider {
     static var appShortcuts: [AppShortcut] {
-        [
-            AppShortcut(
-                intent: StartWaterIntent(),
-                phrases: [
-                    "用\(.applicationName)打开\(\.$device)",
-                    "在\(.applicationName)中打开\(\.$device)",
-                    "使用\(.applicationName)开始\(\.$device)接水"
-                ],
-                shortTitle: "打开饮水机",
-                systemImageName: "drop.fill"
-            ),
-            AppShortcut(
-                intent: StopWaterIntent(),
-                phrases: [
-                    "用\(.applicationName)停止\(\.$device)",
-                    "在\(.applicationName)中停止\(\.$device)",
-                    "使用\(.applicationName)关闭\(\.$device)"
-                ],
-                shortTitle: "停止饮水机",
-                systemImageName: "stop.circle.fill"
-            )
-        ]
+        AppShortcut(
+            intent: StartWaterIntent(),
+            phrases: [
+                "用\(.applicationName)打开\(\.$device)",
+                "在\(.applicationName)中打开\(\.$device)",
+                "使用\(.applicationName)开始\(\.$device)接水"
+            ],
+            shortTitle: "打开饮水机",
+            systemImageName: "drop.fill"
+        )
+        AppShortcut(
+            intent: StopWaterIntent(),
+            phrases: [
+                "用\(.applicationName)停止\(\.$device)",
+                "在\(.applicationName)中停止\(\.$device)",
+                "使用\(.applicationName)关闭\(\.$device)"
+            ],
+            shortTitle: "停止饮水机",
+            systemImageName: "stop.circle.fill"
+        )
     }
 }
